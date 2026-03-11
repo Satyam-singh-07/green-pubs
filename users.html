@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Intelligence | Green Pubs</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <main class="main-content">
+            <header style="margin-bottom: 2.5rem; display: flex; justify-content: space-between; align-items: flex-end;">
+                <div>
+                    <h1 style="font-size: 2rem; font-weight: 800; letter-spacing: -1px; margin-bottom: 0.25rem;">Customer Intelligence</h1>
+                    <p style="color: var(--text-muted);">Monitor user lifetime value, churn risk, and engagement metrics.</p>
+                </div>
+                <div style="display: flex; gap: 12px;">
+                    <button class="btn-primary">
+                        <i class="fas fa-user-plus"></i> New Customer
+                    </button>
+                </div>
+            </header>
+
+            <div style="margin-bottom: 2rem; display: flex; gap: 1rem;">
+                <div style="flex-grow: 1; position: relative;">
+                    <i class="fas fa-search" style="position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: var(--text-muted);"></i>
+                    <input type="text" class="input-styled" placeholder="Search by name, email, or metadata..." style="width: 100%; padding-left: 2.75rem;">
+                </div>
+                <select class="input-styled">
+                    <option>All Status</option>
+                    <option>Active</option>
+                    <option>Blocked</option>
+                </select>
+            </div>
+
+            <div class="table-container" style="margin-top: 0;">
+                <table id="customers-table">
+                    <thead>
+                        <tr>
+                            <th>Customer</th>
+                            <th>Contact Info</th>
+                            <th>Engagement</th>
+                            <th>LTV</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Injected by JS -->
+                    </tbody>
+                </table>
+                <div style="padding: 1.5rem; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border-base);">
+                    <span style="font-size: 0.85rem; color: var(--text-muted);">Showing 10 of 450 customers</span>
+                    <div style="display: flex; gap: 8px;">
+                        <button class="btn-primary" style="background: white; color: var(--text-main); border: 1px solid var(--border-base); padding: 6px 12px; font-size: 0.8rem;">Previous</button>
+                        <button class="btn-primary" style="padding: 6px 12px; font-size: 0.8rem;">Next</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="layout.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const tbody = document.querySelector('#customers-table tbody');
+            MockData.users.slice(0, 10).forEach(user => {
+                tbody.innerHTML += `
+                    <tr>
+                        <td>
+                            <div style="display: flex; align-items: center; gap: 12px;">
+                                <img src="https://ui-avatars.com/api/?name=${user.name}&background=random&color=fff" style="width: 32px; height: 32px; border-radius: 50%;">
+                                <div style="font-weight: 700;">${user.name}</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div style="font-size: 0.85rem;">${user.email}</div>
+                            <div style="font-size: 0.75rem; color: var(--text-muted);">${user.phone}</div>
+                        </td>
+                        <td>
+                            <div style="font-weight: 600;">${user.totalOrders} Orders</div>
+                            <div style="font-size: 0.75rem; color: var(--text-muted);">Last: 2 days ago</div>
+                        </td>
+                        <td><strong style="color: var(--primary);">$${(user.totalOrders * 42.5).toFixed(2)}</strong></td>
+                        <td><span class="badge ${user.status === 'Active' ? 'badge-success' : 'badge-danger'}">${user.status}</span></td>
+                        <td><i class="fas fa-external-link-alt" style="cursor: pointer; color: var(--text-muted); font-size: 0.8rem;"></i></td>
+                    </tr>
+                `;
+            });
+        });
+    </script>
+</body>
+</html>

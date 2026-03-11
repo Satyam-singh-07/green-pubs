@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orders | Green Pubs</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <main class="main-content">
+            <header>
+                <div>
+                    <h2>Food Orders</h2>
+                    <p style="color: var(--text-muted);">Real-time order tracking and history.</p>
+                </div>
+            </header>
+
+            <div class="controls-bar">
+                <input type="text" class="input-styled" placeholder="Search by Order ID or Customer..." style="width: 350px;">
+                <select class="input-styled">
+                    <option>All Status</option>
+                    <option>Completed</option>
+                    <option>Pending</option>
+                    <option>Cancelled</option>
+                </select>
+            </div>
+
+            <div class="table-container">
+                <table id="orders-table">
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Item</th>
+                            <th>Price</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Injected by JS -->
+                    </tbody>
+                </table>
+                <div class="pagination">
+                    <span style="font-size: 14px; color: var(--text-muted);">Showing 10 of 50 orders</span>
+                    <div class="page-numbers">
+                        <div class="page-btn active">1</div>
+                        <div class="page-btn">2</div>
+                        <div class="page-btn">3</div>
+                        <div class="page-btn">4</div>
+                        <div class="page-btn">5</div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="layout.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const tbody = document.querySelector('#orders-table tbody');
+            MockData.orders.slice(0, 10).forEach(order => {
+                tbody.innerHTML += `
+                    <tr>
+                        <td>${order.id}</td>
+                        <td style="font-weight: 600;">${order.customer}</td>
+                        <td>${order.item}</td>
+                        <td>${order.price}</td>
+                        <td>${order.date}</td>
+                        <td><span class="badge ${order.status === 'Completed' ? 'badge-success' : (order.status === 'Pending' ? 'badge-warning' : 'badge-danger')}">${order.status}</span></td>
+                    </tr>
+                `;
+            });
+        });
+    </script>
+</body>
+</html>

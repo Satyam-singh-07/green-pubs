@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings | Green Pubs</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <main class="main-content">
+            <header style="margin-bottom: 2.5rem;">
+                <h1 style="font-size: 2rem; font-weight: 800; letter-spacing: -1px;">Account Settings</h1>
+                <p style="color: var(--text-muted);">Manage your profile, theme, and application roles.</p>
+            </header>
+
+            <div style="display: grid; grid-template-columns: 1fr; gap: 2rem; max-width: 800px;">
+                <!-- Appearance -->
+                <section class="glass-card">
+                    <h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 1.5rem;">Global Appearance</h3>
+                    <div style="display: flex; gap: 2rem;">
+                        <div onclick="setTheme('green')" style="cursor: pointer; text-align: center;">
+                            <div style="width: 64px; height: 64px; background: #10b981; border-radius: 12px; margin-bottom: 8px; border: 4px solid white; box-shadow: var(--shadow-md);"></div>
+                            <span style="font-size: 0.85rem; font-weight: 600;">Emerald Green</span>
+                        </div>
+                        <div onclick="setTheme('blue')" style="cursor: pointer; text-align: center;">
+                            <div style="width: 64px; height: 64px; background: #3b82f6; border-radius: 12px; margin-bottom: 8px; border: 4px solid white; box-shadow: var(--shadow-md);"></div>
+                            <span style="font-size: 0.85rem; font-weight: 600;">Modern Blue</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- RBAC Simulator -->
+                <section class="glass-card">
+                    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 1rem;">
+                        <i class="fas fa-user-shield" style="color: var(--primary); font-size: 1.25rem;"></i>
+                        <h3 style="font-size: 1.1rem; font-weight: 700;">Role Management (RBAC)</h3>
+                    </div>
+                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem;">
+                        Switch roles to see how the platform interface adapts. 
+                        <strong>Support Agents</strong> cannot see Analytics or Admin Tools.
+                    </p>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;">
+                        <button class="btn-primary" onclick="setRole('Super Admin')" style="justify-content: center; font-size: 0.8rem;">Super Admin</button>
+                        <button class="btn-primary" onclick="setRole('Operations Manager')" style="background: white; color: var(--text-main); border: 1px solid var(--border-base); justify-content: center; font-size: 0.8rem;">Ops Manager</button>
+                        <button class="btn-primary" onclick="setRole('Support Agent')" style="background: white; color: var(--text-main); border: 1px solid var(--border-base); justify-content: center; font-size: 0.8rem;">Support Agent</button>
+                    </div>
+                </section>
+
+                <!-- Security -->
+                <section class="glass-card">
+                    <h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 1.5rem;">Security & Session</h3>
+                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; background: var(--bg-main); border-radius: var(--radius-md);">
+                        <div>
+                            <div style="font-weight: 600; font-size: 0.9rem;">Two-Factor Authentication</div>
+                            <div style="font-size: 0.8rem; color: var(--text-muted);">Secure your admin account with 2FA.</div>
+                        </div>
+                        <span class="badge badge-warning">Disabled</span>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="layout.js"></script>
+</body>
+</html>

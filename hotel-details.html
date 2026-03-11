@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Details | Green Pubs</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <main class="main-content">
+            <div id="hotel-details-container">
+                <!-- Injected by JS -->
+            </div>
+        </main>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="layout.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const hotelId = parseInt(urlParams.get('id'));
+            const hotel = MockData.hotels.find(h => h.id === hotelId);
+
+            if (!hotel) {
+                document.getElementById('hotel-details-container').innerHTML = '<h2>Hotel not found.</h2>';
+                return;
+            }
+
+            document.getElementById('hotel-details-container').innerHTML = `
+                <div style="margin-bottom: 30px; display: flex; align-items: center; gap: 16px;">
+                    <a href="hotels.html" style="color: var(--text-muted);"><i class="fas fa-arrow-left"></i> Back to Hotels</a>
+                </div>
+                
+                <div class="stat-card" style="padding: 0; overflow: hidden; display: flex; flex-direction: row; height: 350px;">
+                    <img src="${hotel.image}" style="width: 50%; height: 100%; object-fit: cover;">
+                    <div style="padding: 40px; width: 50%;">
+                        <div style="display: flex; justify-content: space-between;">
+                            <h2 style="font-size: 32px;">${hotel.name}</h2>
+                            <span class="badge ${hotel.status === 'Active' ? 'badge-success' : 'badge-danger'}">${hotel.status}</span>
+                        </div>
+                        <p style="color: var(--text-muted); font-size: 18px; margin: 12px 0;"><i class="fas fa-location-dot"></i> ${hotel.location}</p>
+                        
+                        <div style="margin-top: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                            <div class="stat-card" style="background: var(--bg-color); border: none;">
+                                <span style="font-size: 12px; color: var(--text-muted);">Total Revenue</span>
+                                <h4 style="font-size: 20px; color: var(--primary-color);">${hotel.revenue}</h4>
+                            </div>
+                            <div class="stat-card" style="background: var(--bg-color); border: none;">
+                                <span style="font-size: 12px; color: var(--text-muted);">Total Tables</span>
+                                <h4 style="font-size: 20px; color: var(--primary-color);">${hotel.tables}</h4>
+                            </div>
+                        </div>
+
+                        <div style="margin-top: 30px;">
+                            <button class="btn-primary" style="padding: 12px 24px;">Edit Hotel Info</button>
+                            <button class="btn-primary" style="background: #F44336; margin-left: 10px; padding: 12px 24px;">Deactivate</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-container" style="margin-top: 32px; padding: 24px;">
+                    <h3>Room Categories & Pricing</h3>
+                    <table style="margin-top: 20px;">
+                        <thead>
+                            <tr><th>Category</th><th>Price/Night</th><th>Available</th><th>Status</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Deluxe Room</td><td>$150</td><td>5</td><td><span class="badge badge-success">Available</span></td></tr>
+                            <tr><td>Executive Suite</td><td>$300</td><td>2</td><td><span class="badge badge-success">Available</span></td></tr>
+                            <tr><td>Presidential Suite</td><td>$850</td><td>0</td><td><span class="badge badge-warning">Sold Out</span></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            `;
+        });
+    </script>
+</body>
+</html>

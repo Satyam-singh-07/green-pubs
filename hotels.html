@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotels Portfolio | Green Pubs</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar injected by layout.js -->
+        
+        <main class="main-content">
+            <div class="page-container">
+                <!-- Header Toolbar -->
+                <header class="toolbar">
+                    <div>
+                        <h1 style="font-size: 1.75rem; font-weight: 800; letter-spacing: -0.5px;">Hotels Portfolio</h1>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">Manage global accommodation assets.</p>
+                    </div>
+                    
+                    <div class="toolbar-actions">
+                        <div class="search-wrapper">
+                            <i class="fas fa-search"></i>
+                            <input type="text" class="input-styled" placeholder="Quick search assets...">
+                        </div>
+                        <select class="input-styled" style="width: auto; padding-left: 12px;">
+                            <option>All Tiers</option>
+                            <option>Luxury</option>
+                            <option>Boutique</option>
+                        </select>
+                        <button class="btn-primary">+ Add Hotel</button>
+                    </div>
+                </header>
+
+                <!-- Responsive SaaS Grid -->
+                <div id="hotel-grid" class="saas-grid">
+                    <!-- Cards Injected by JS -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Global FAB -->
+    <div class="fab-global">
+        <i class="fas fa-plus"></i>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="layout.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const grid = document.getElementById('hotel-grid');
+            MockData.hotels.forEach(hotel => {
+                grid.innerHTML += `
+                    <article class="saas-card">
+                        <div class="card-image-wrap">
+                            <img src="${hotel.image}" alt="${hotel.name}">
+                            <span class="status-badge-overlay ${hotel.status === 'Active' ? 'badge-success' : 'badge-danger'}">
+                                ${hotel.status}
+                            </span>
+                        </div>
+                        <div class="card-content">
+                            <h3 class="card-title">${hotel.name}</h3>
+                            <div class="card-meta">
+                                <span><i class="fas fa-map-marker-alt"></i> ${hotel.location}</span>
+                                <span style="margin-left: auto; color: var(--primary); font-weight: 700;">
+                                    ${hotel.rating} <i class="fas fa-star" style="color: #fbbf24; font-size: 0.7rem;"></i>
+                                </span>
+                            </div>
+                            <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 8px;">
+                                Consistent monthly growth in bookings and guest satisfaction.
+                            </p>
+                        </div>
+                        <div class="card-footer">
+                            <div>
+                                <span style="display:block; font-size: 0.65rem; text-transform: uppercase; font-weight: 700; color: var(--text-muted);">Revenue</span>
+                                <span style="font-weight: 800; font-size: 1rem;">${hotel.revenue}</span>
+                            </div>
+                            <button onclick="window.location.href='hotel-details.html?id=${hotel.id}'" class="btn-primary" style="padding: 6px 12px; font-size: 0.75rem;">
+                                Manage
+                            </button>
+                        </div>
+                    </article>
+                `;
+            });
+        });
+    </script>
+</body>
+</html>

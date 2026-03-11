@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bookings | Green Pubs</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <main class="main-content">
+            <header>
+                <div>
+                    <h2>Restaurant Bookings</h2>
+                    <p style="color: var(--text-muted);">Manage table reservations and guest check-ins.</p>
+                </div>
+                <button class="btn-primary">+ New Booking</button>
+            </header>
+
+            <div class="controls-bar">
+                <input type="text" class="input-styled" placeholder="Search by customer or hotel..." style="width: 350px;">
+                <select class="input-styled">
+                    <option>All Status</option>
+                    <option>Confirmed</option>
+                    <option>Pending</option>
+                    <option>Seated</option>
+                    <option>Completed</option>
+                </select>
+            </div>
+
+            <div class="table-container">
+                <table id="bookings-table">
+                    <thead>
+                        <tr>
+                            <th>Booking ID</th>
+                            <th>Customer</th>
+                            <th>Hotel/Restaurant</th>
+                            <th>Table</th>
+                            <th>Guests</th>
+                            <th>Date & Time</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Injected by JS -->
+                    </tbody>
+                </table>
+                <div class="pagination">
+                    <span style="font-size: 14px; color: var(--text-muted);">Showing 10 of 30 bookings</span>
+                    <div class="page-numbers">
+                        <div class="page-btn active">1</div>
+                        <div class="page-btn">2</div>
+                        <div class="page-btn">3</div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="layout.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const tbody = document.querySelector('#bookings-table tbody');
+            
+            const getStatusClass = (status) => {
+                switch(status) {
+                    case 'Confirmed': return 'badge-success';
+                    case 'Pending': return 'badge-warning';
+                    case 'Seated': return 'badge-info';
+                    case 'Completed': return 'badge-success';
+                    default: return '';
+                }
+            };
+
+            // Custom style for badge-info if not in CSS
+            const style = document.createElement('style');
+            style.innerHTML = '.badge-info { background: #e0f2fe; color: #0369a1; }';
+            document.head.appendChild(style);
+
+            MockData.bookings.slice(0, 10).forEach(booking => {
+                tbody.innerHTML += `
+                    <tr>
+                        <td style="font-weight: 600;">${booking.id}</td>
+                        <td style="font-weight: 600;">${booking.customerName}</td>
+                        <td>${booking.hotelName}</td>
+                        <td>Table ${booking.tableNumber}</td>
+                        <td><i class="fas fa-users" style="font-size: 12px; margin-right: 5px;"></i> ${booking.guests}</td>
+                        <td>
+                            <div>${booking.date}</div>
+                            <div style="font-size: 12px; color: var(--text-muted);">${booking.time}</div>
+                        </td>
+                        <td><span class="badge ${getStatusClass(booking.status)}">${booking.status}</span></td>
+                        <td>
+                            <button style="border: none; background: none; cursor: pointer; color: var(--primary-color); font-weight: 600; font-size: 12px;">Edit</button>
+                        </td>
+                    </tr>
+                `;
+            });
+        });
+    </script>
+</body>
+</html>
